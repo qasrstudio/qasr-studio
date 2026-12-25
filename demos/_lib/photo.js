@@ -1,5 +1,5 @@
 /* Versions 2 et 3 : grande photo réelle qui suit le curseur, le doigt et le défilement. */
-export const estPhoto = (secteur, v) => v > 1 && secteur !== 'voiture';
+export const estPhoto = (secteur, v) => v > 1 && !['voiture', 'cinema'].includes(secteur);
 const hsl = (h, s, l, a = 1) => `hsl(${h} ${s}% ${l}% / ${a})`;
 export function couleurs(h, v) {
   return v === 2

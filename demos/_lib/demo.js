@@ -94,7 +94,10 @@ document.querySelector('.bar nav').after(selecteur());
   const l = document.createElement('a'); l.className = 'lien-outil'; l.href = menu ? '../menu/' : '../carte/';
   l.textContent = menu ? u.menu : u.carteV;
   l.style.cssText = 'position:fixed;z-index:80;bottom:14px;inset-inline-end:14px;padding:12px 18px;border-radius:999px;background:var(--acc);color:var(--onAcc);font:700 13px system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.3)';
-  document.body.appendChild(l); }
+  document.body.appendChild(l);
+  if (vi === 1 && ['restaurant','mariage','sport','cinema'].includes(sid)) {
+    const v = l.cloneNode(false); v.className = 'lien-visite'; v.href = '../visite/'; v.textContent = { fr: 'Visite 360°', ar: 'جولة 360°', en: '360° tour' }[LANG] || 'Visite 360°';
+    v.style.bottom = '66px'; document.body.appendChild(v); } }
 
 /* ---- formulaire (démonstration : rien n'est envoyé) ---- */
 const f = document.getElementById('f');

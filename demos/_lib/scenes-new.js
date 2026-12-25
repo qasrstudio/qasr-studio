@@ -251,5 +251,96 @@ photo: {
     const g = G(cartes);
     return swing(g, .45, t => cartes.forEach((c, i) => c.rotation.z = (2 - i) * (.3 + Math.sin(t * .8) * .09)));
   }
+},
+montres: {
+  1(s, p) { /* montre bracelet */
+    const acier = met('#cfd3da'), clair = mat('#f4efe4', { roughness: .5 });
+    const piv = (b, l) => { const g = G(b); g.position.z = .29 + l * .01; return g; };
+    const h = piv(Box(.09, .6, .03, clair, 0, .28, 0), 0), mi = piv(Box(.06, .88, .03, clair, 0, .42, 0), 1), se = piv(Box(.025, 1.0, .02, mat(p.b), 0, .4, 0), 2);
+    const ticks = n(12).map(i => { const a = i / 12 * Math.PI * 2, b = Box(.06, i % 3 ? .12 : .24, .03, clair, Math.sin(a) * .88, Math.cos(a) * .88, .24); b.rotation.z = -a; return b; });
+    const g = G(
+      rot(Cyl(1.3, 1.3, .36, acier, 0, 0, 0, 64), Math.PI / 2), rot(Cyl(1.06, 1.06, .06, mat(p.a, { roughness: .3 }), 0, 0, .19, 64), Math.PI / 2),
+      rot(Cyl(1.14, 1.14, .05, mat('#cfe6f5', { transparent: true, opacity: .16, roughness: .04 }), 0, 0, .26, 64), Math.PI / 2),
+      rot(Cyl(.1, .1, .26, acier, 1.36, .3, 0), 0, 0, Math.PI / 2), ticks, h, mi, se,
+      Box(.95, 2, .16, mat('#2b2422'), 0, 2.05, -.04), Box(.95, 2, .16, mat('#2b2422'), 0, -2.05, -.04));
+    return swing(g, .55, t => { se.rotation.z = -t * 1.3; mi.rotation.z = -t * .09; h.rotation.z = -t * .008 + 1; });
+  },
+  2(s, p) { /* montre de poche */
+    const or = met('#d6a93c'), clair = mat('#f6efdd', { roughness: .5 });
+    const ticks = n(12).map(i => { const a = i / 12 * Math.PI * 2, b = Box(.06, .16, .03, mat('#2a2421'), Math.sin(a) * 1.0, Math.cos(a) * 1.0, .25); b.rotation.z = -a; return b; });
+    const mi = G(Box(.06, .95, .03, mat('#2a2421'), 0, .45, 0)), h = G(Box(.08, .65, .03, mat('#2a2421'), 0, .3, 0)); mi.position.z = h.position.z = .27;
+    const chaine = n(9).map(i => { const l = Tor(.15, .035, or, .35 + i * .22, 2.45 + i * .16, 0); l.rotation.y = i % 2 ? Math.PI / 2 : 0; return l; });
+    const g = G(rot(Cyl(1.55, 1.55, .42, or, 0, 0, 0, 64), Math.PI / 2), rot(Cyl(1.32, 1.32, .06, clair, 0, 0, .23, 64), Math.PI / 2), Tor(1.5, .1, or, 0, 0, .2),
+      Cyl(.15, .15, .44, or, 0, 1.78, 0), Tor(.34, .07, or, 0, 2.17, 0), ticks, mi, h, chaine);
+    g.position.y = -.5; g.rotation.x = .12;
+    return { group: g, anime: t => { g.rotation.y = Math.sin(t * .5) * .9; mi.rotation.z = -t * .4; h.rotation.z = -t * .034; } };
+  },
+  3(s, p) { /* engrenages du mouvement */
+    const roue = (r, k, c, x, y) => {
+      const m = met(c), g = G(rot(Cyl(r, r, .24, m, 0, 0, 0, 48), Math.PI / 2), rot(Cyl(r * .34, r * .34, .34, mat('#1f1f24'), 0, 0, 0, 24), Math.PI / 2),
+        n(k).map(i => { const a = i / k * Math.PI * 2, d = r + r * .08, t = Box(r * .24, r * .3, .24, m, Math.cos(a) * d, Math.sin(a) * d, 0); t.rotation.z = a - Math.PI / 2; return t; }));
+      g.position.set(x, y, 0); return g;
+    };
+    const a = roue(1.4, 14, p.a, -1.35, -.3), b = roue(1.0, 10, p.b, 1.35, -.3), c = roue(.7, 7, p.c, 1.35, 1.75), d = roue(.55, 6, '#d6a93c', -1.35, 1.7);
+    const g = G(a, b, c, d);
+    return swing(g, .5, t => { a.rotation.z = t * .6; b.rotation.z = -t * .6 * 1.4; c.rotation.z = t * .6 * 2; d.rotation.z = -t * .6 * 2.5; });
+  }
+},
+escape: {
+  1(s, p) { /* cadenas */
+    const or = met('#caa24a'), acier = met('#d9dbe2');
+    const anse = Tor(.7, .15, acier, 0, .8, 0, Math.PI), j1 = Cyl(.15, .15, .5, acier, -.7, .55, 0), j2 = Cyl(.15, .15, .5, acier, .7, .55, 0);
+    const mob = G(anse, j1, j2);
+    const g = G(Box(2.2, 1.7, .85, or, 0, 0, 0), Box(1.9, 1.4, .06, mat(p.b, { metalness: .6, roughness: .3 }), 0, 0, .45),
+      rot(Cyl(.17, .17, .08, mat('#101015'), 0, .2, .5), Math.PI / 2), Box(.11, .45, .08, mat('#101015'), 0, -.12, .5), mob);
+    return swing(g, .55, t => { mob.position.y = (.5 + .5 * Math.sin(t * 1.1)) * .42; mob.rotation.y = (.5 + .5 * Math.sin(t * 1.1)) * .5; });
+  },
+  2(s, p) { /* clé */
+    const or = met('#e0b84e'), halo = Tor(1.35, .035, glo(p.b, 1.1), 0, .9, 0);
+    const g = G(Tor(.72, .2, or, 0, 1.6, 0), Cyl(.13, .13, 2.8, or, 0, -.1, 0), Box(.6, .22, .16, or, .33, -1.2, 0), Box(.42, .2, .16, or, .25, -.82, 0), Box(.3, .18, .16, or, .2, -.5, 0), Sph(.22, glo(p.b, .7), 0, 1.6, 0), halo);
+    g.rotation.z = .28;
+    return { group: g, anime: t => { g.rotation.y = t * .55; g.position.y = Math.sin(t * 1.2) * .18; halo.rotation.x = t * .7; halo.rotation.y = t * .4; } };
+  },
+  3(s, p) { /* sablier */
+    const verre = mat('#cfe8f5', { transparent: true, opacity: .26, roughness: .04, side: THREE.DoubleSide, depthWrite: false });
+    const sable = mat(p.d, { roughness: .9, clearcoat: 0 });
+    const prof = [[.6, -2], [.95, -1.8], [1, -1.3], [.7, -.8], [.2, -.25], [.12, 0], [.2, .25], [.7, .8], [1, 1.3], [.95, 1.8], [.6, 2]];
+    const haut = Cyl(.78, .12, 1.25, sable, 0, .8, 0), bas = M(new THREE.ConeGeometry(.85, 1.1, 40), sable, 0, -1.45, 0), filet = Cyl(.03, .03, 1.6, sable, 0, -.55, 0);
+    const bois = mat(p.b, { roughness: .5 });
+    const g = G(lathe(prof, verre, 0, 0, 0), haut, bas, filet, Cyl(1.3, 1.3, .2, bois, 0, 2.1, 0), Cyl(1.3, 1.3, .2, bois, 0, -2.1, 0),
+      n(3).map(i => Cyl(.06, .06, 4.1, bois, Math.cos(i * 2.094) * 1.15, 0, Math.sin(i * 2.094) * 1.15)));
+    return swing(g, .6, t => { const u = (t * .12) % 1; haut.scale.y = Math.max(.02, 1 - u); haut.position.y = .2 + .6 * (1 - u) + .05; bas.scale.y = Math.max(.05, u); bas.position.y = -2 + .55 * Math.max(.05, u); filet.visible = u < .98; g.rotation.z = Math.sin(t * .4) * .12; });
+  }
+},
+cinema: {
+  1(s, p) { /* projecteur */
+    const noir = mat('#24242a'), acier = met('#c4c7cf');
+    const bobine = (x, y) => { const g = G(Tor(.85, .09, acier, 0, 0, 0), rot(Cyl(.2, .2, .22, noir, 0, 0, 0, 24), Math.PI / 2), n(3).map(i => { const b = Box(.1, 1.45, .06, acier, 0, 0, 0); b.rotation.z = i * 1.047; return b; })); g.position.set(x, y, 0); return g; };
+    const r1 = bobine(-.75, 1.75), r2 = bobine(.9, 1.75);
+    const faisceau = M(new THREE.ConeGeometry(1.1, 3.2, 40, 1, true), mat('#fff1c2', { transparent: true, opacity: .13, emissive: col('#fff1c2'), emissiveIntensity: .6, side: THREE.DoubleSide, depthWrite: false }), 0, -.1, 3.2);
+    faisceau.rotation.x = -Math.PI / 2;
+    const g = G(Box(2.6, 1.35, 1.2, mat(p.a), 0, 0, 0), rot(Cyl(.34, .44, .9, acier, 0, 0, 1.0), Math.PI / 2), Box(1.6, .22, .6, noir, 0, -.8, 0), r1, r2, faisceau);
+    g.position.y = -.5;
+    return swing(g, .6, t => { r1.rotation.z = -t * 1.4; r2.rotation.z = -t * 1.4; faisceau.material.opacity = .11 + Math.sin(t * 24) * .015; });
+  },
+  2(s, p) { /* clap */
+    const noir = mat('#1d1d22'), blanc = mat('#f4f4f4');
+    const bande = n(6).map(i => { const b = Box(.34, .52, .17, blanc, -1.0 + i * .4, 0, 0); b.rotation.z = .5; return b; });
+    const bras = G(Box(2.7, .36, .15, noir, 1.35, .18, 0), bande.map(b => { b.position.x += 1.35; b.position.y = .18; return b; }));
+    bras.position.set(-1.35, .95, .02);
+    const bas = n(6).map(i => { const b = Box(.34, .46, .17, blanc, -1.0 + i * .4, .66, 0); b.rotation.z = -.5; return b; });
+    const lignes = n(4).map(i => Box(2.1, .05, .02, blanc, 0, .15 - i * .38, .08));
+    const g = G(Box(2.7, 1.8, .13, noir, 0, 0, 0), Box(2.7, .36, .14, noir, 0, .66, 0), bas, lignes, bras);
+    g.rotation.x = -.1;
+    return swing(g, .55, t => { bras.rotation.z = Math.max(0, Math.sin(t * 1.5)) * .6; });
+  },
+  3(s, p) { /* seau de pop-corn */
+    const rayures = mat('#ffffff', { roughness: .55, side: THREE.DoubleSide, map: toile(256, 256, x => { for (let i = 0; i < 8; i++) { x.fillStyle = i % 2 ? '#e8394a' : '#ffffff'; x.fillRect(i * 32, 0, 32, 256); } }) });
+    const seau = lathe([[.001, -1.5], [.85, -1.5], [1.25, .85], [1.32, .85]], rayures, 0, 0, 0);
+    const pop = n(44).map(i => { const a = i * 2.4, r = Math.sqrt(i / 44) * 1.12, m = mat(i % 5 ? '#fff4cf' : '#f7d77b', { roughness: .85, clearcoat: 0 }); const b = Sph(.17 + (i * 37 % 7) / 60, m, Math.cos(a) * r, .95 + (1.12 - r) * .45 + (i * 13 % 5) / 25, Math.sin(a) * r); b.userData.o = i; return b; });
+    const ticket = G(Box(1.3, .55, .03, mat(p.b), 0, 0, 0), Box(.9, .06, .035, mat('#ffffff'), -.05, .12, 0), Box(.7, .06, .035, mat('#ffffff'), -.15, -.04, 0)); ticket.position.set(1.7, .6, .5); ticket.rotation.z = .35;
+    const g = G(seau, pop, ticket);
+    return swing(g, .6, t => { pop.forEach(b => b.position.y += Math.sin(t * 2 + b.userData.o) * .0025); ticket.position.y = .6 + Math.sin(t * 1.3) * .12; });
+  }
 }
 };

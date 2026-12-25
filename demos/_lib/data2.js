@@ -78,6 +78,13 @@ S('photo', 'Photographe et vidéaste', [12, 180, 276], 'Réserver une séance', 
  'Sur rendez-vous, 7 j / 7', 'Maarif, Casablanca', 'Date et type|Mariage en septembre', 'Formule|Portrait|Mariage|Produit|Vidéo',
  ['Studio Lumen|Des images qui vous ressemblent.|Portraits et événements avec une lumière douce et une direction tranquille.',
   'Bobine Films|Votre histoire en mouvement.|Films de mariage et vidéos d’entreprise, montés avec soin.',
-  'Instant Clair|Le souvenir, tel quel.|Reportage discret : les vraies expressions, sans poses forcées.'])
+  'Instant Clair|Le souvenir, tel quel.|Reportage discret : les vraies expressions, sans poses forcées.']),
+S('cinema', 'Cinéma et théâtre', [350, 38, 228], 'Réserver une place', 'À l’affiche', 'Exemples de programmation : séances fictives',
+ ['Réservation en ligne|Choisissez votre séance sans faire la queue.', 'Salle confortable|Grand écran et son soigné.', 'Tarifs clairs|Tarif réduit pour étudiants et enfants.'],
+ ['Film familial|Séance de 18 h.|50 DH', 'Film d’action|Séance de 20 h 30.|50 DH', 'Soirée théâtre|Pièce en darija, 21 h.|80 DH', 'Séance enfants|Mercredi à 15 h.|30 DH'],
+ 'Séances de 14 h à 23 h', 'Centre-ville, Casablanca', 'Séance|Samedi à 20 h 30', 'Places|1 place|2 places|3 à 4 places|5 places et plus',
+ ['Ciné Atlas|La salle, l’écran, et vous.|Une salle indépendante, une programmation simple et des places réservées en ligne.',
+  'Salle Rialto|Des séances pensées pour le plaisir.|Des films pour toute la famille, des séances enfants et des soirées à thème.',
+  'Théâtre Lumière|Le spectacle, de près.|Pièces, concerts et soirées d’humour dans une salle à taille humaine.'])
 ];
 SECTEURS.push(...NOUVEAUX);
