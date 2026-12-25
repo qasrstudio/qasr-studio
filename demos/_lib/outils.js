@@ -43,7 +43,7 @@ const carte = () => `
   </main>`;
 
 document.body.className = o;
-document.body.innerHTML = `<div class="haut"><a href="../2/">${LANG === 'ar' ? '→' : '←'} ${u.retour}</a></div>${o === 'menu' ? menu() : carte()}<footer>${u.bandeau}<br>${["montres", "escape", "cinema"].includes(sid) ? "Photos : Poly Haven (CC0)" : u.photos}</footer>`;
+document.body.innerHTML = `<div class="haut"><a href="../2/">${LANG === 'ar' ? '→' : '←'} ${u.retour}</a></div>${o === 'menu' ? menu() : carte()}<footer>${u.bandeau}<br>${u.photos}</footer>`;
 document.querySelector('.haut').appendChild(selecteur());
 
 document.querySelectorAll('[data-fictif]').forEach(b => b.onclick = () => { document.getElementById('note').textContent = u.fictifTel; });
